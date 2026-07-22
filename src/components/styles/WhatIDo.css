@@ -22,7 +22,7 @@
   font-size: calc(4vw + 25px);
   line-height: calc(4vw + 20px);
   font-weight: 600;
-  margin-right: 10%;
+  margin-right: 16%;
   margin-bottom: 100px;
 }
 
@@ -63,9 +63,11 @@
   padding: 10px 50px;
 }
 .what-content h3 {
-  font-size: 35px;
+  font-size: 28px;
+  line-height: 1.15;
   letter-spacing: 1px;
   margin: 0;
+  overflow-wrap: break-word;
 }
 .what-content p {
   font-size: 14px;

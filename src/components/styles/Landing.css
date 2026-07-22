@@ -202,7 +202,7 @@
   transform: translateX(50%);
   bottom: 40px;
   top: inherit;
-  z-index: 9;
+  z-index: 20;
 }
 
 .landing-info h3 {
@@ -242,6 +242,7 @@ h2.landing-info-h2 {
   font-weight: 600;
   position: relative;
   margin-left: -5px;
+  display: block;
 }
 
 .landing-h2-2 {
@@ -253,12 +254,12 @@ h2.landing-info-h2 {
   content: "";
   position: absolute;
   width: 100%;
-  height: 120%;
+  height: 12%;
   z-index: 3;
   background-image: linear-gradient(0deg,
-      var(--backgroundColor) 40%,
-      rgba(0, 0, 0, 0) 110%);
-  top: 0;
+      var(--backgroundColor) 0%,
+      rgba(0, 0, 0, 0) 100%);
+  bottom: 0;
   left: 0;
 }
 

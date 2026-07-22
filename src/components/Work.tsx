@@ -5,32 +5,33 @@ import { MdArrowBack, MdArrowForward } from "react-icons/md";
 
 const projects = [
   {
-    title: "CallHQ",
-    category: "Voice AI Calling Platform",
-    tools: "Voice AI, Calling Automation, CRM Integrations",
-    image: "/images/callhq.png",
-    link: "https://callhq.ai",
+    title: "CivicServe",
+    category: "US Government Application",
+    tools: "QA Testing, Compliance Testing, Cypress Automation",
+    image: "/images/civicserve.svg",
+    link: "#",
   },
   {
-    title: "Whatsapp Automation",
-    category: "WABA Application",
-    tools: "WhatsApp Business API, Workflow Automation, Notifications",
-    image: "/images/whatsapp.png",
-    link: "https://whatsapp.callhq.ai",
+    title: "CAN Mobilities",
+    category: "US/Saudi Healthcare & Mobility App",
+    tools: "Medical App Testing, API Testing (Postman), Cross-platform QA",
+    image: "/images/canmobilities.png",
+    link: "#",
+    imageBg: true,
   },
   {
-    title: "Broki",
-    category: "Real Estate Platform for FnB Industry",
-    tools: "Property Discovery, Lead Management, Marketplace Workflows",
-    image: "/images/broki.png",
-    link: "https://broki.in",
+    title: "Mera ID",
+    category: "Pakistani National Identity Platform",
+    tools: "Security Testing, Identity Verification, Performance Testing",
+    image: "/images/meraid.png",
+    link: "#",
   },
   {
-    title: "Orrdr.com",
-    category: "Ecommerce Platform and Mobile App",
-    tools: "Ecommerce, Mobile Experience, Order Management",
-    image: "/images/orrdr.png",
-    link: "https://orrdr.com",
+    title: "Upptik",
+    category: "Student Platform for US Market",
+    tools: "UI/UX Testing, Playwright Automation, User Flow QA",
+    image: "/images/upptik.svg",
+    link: "#",
   },
 ];
 
@@ -117,6 +118,7 @@ const Work = () => {
                         image={project.image}
                         alt={project.title}
                         link={project.link}
+                        imageBg={project.imageBg}
                       />
                     </div>
                   </div>

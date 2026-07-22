@@ -189,6 +189,18 @@
 
 .work-image-in {
   position: relative;
+  width: 400px;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.work-image-in-bg {
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  padding: 30px;
+  box-sizing: border-box;
 }
 
 .work-link {
@@ -229,7 +241,10 @@
 
 .work-image img {
   max-width: 100%;
-  max-height: 400px;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
   border-radius: 8px;
 }
 
@@ -325,7 +340,8 @@
     padding: 30px 0;
   }
 
-  .work-image img {
-    max-height: 250px;
+  .work-image-in {
+    width: 250px;
+    height: 250px;
   }
 }
