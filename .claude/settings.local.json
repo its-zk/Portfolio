@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find \"/Users/productbox/Downloads/Gup_Shup\" -maxdepth 4 -type f \\\\\\( -iname \"*.glb\" -o -iname \"*.gltf\" -o -iname \"*.blend\" -o -iname \"*.fbx\" -o -iname \"*.obj\" \\\\\\) 2>/dev/null)",
+      "Read(//Users/productbox/Downloads/Gup_Shup/**)"
+    ]
+  }
+}

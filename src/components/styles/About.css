@@ -24,9 +24,9 @@
 }
 
 .about-me p {
-  font-size: 24px;
+  font-size: 21px;
   font-weight: 400;
-  line-height: 30px;
+  line-height: 27px;
   letter-spacing: 1px;
 }
 
@@ -59,13 +59,13 @@
     width: 50%;
   }
   .about-me p {
-    font-size: 1.4vw;
-    line-height: 1.9vw;
+    font-size: 1.2vw;
+    line-height: 1.7vw;
   }
 }
 @media only screen and (min-width: 1950px) {
   .about-me p {
-    font-size: 1.9rem;
-    line-height: 2.2rem;
+    font-size: 1.65rem;
+    line-height: 1.95rem;
   }
 }
