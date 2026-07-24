@@ -9,14 +9,14 @@ const projects = [
     category: "US Government Application",
     tools: "QA Testing, Compliance Testing, Cypress Automation",
     image: "/images/civicserve.svg",
-    link: "#",
+    link: "https://www.civicserve.com/",
   },
   {
     title: "CAN Mobilities",
     category: "US/Saudi Healthcare & Mobility App",
     tools: "Medical App Testing, API Testing (Postman), Cross-platform QA",
     image: "/images/canmobilities.png",
-    link: "#",
+    link: "https://can.co/",
     imageBg: true,
   },
   {
@@ -24,14 +24,14 @@ const projects = [
     category: "Pakistani National Identity Platform",
     tools: "Security Testing, Identity Verification, Performance Testing",
     image: "/images/meraid.png",
-    link: "#",
+    link: "https://www.meraid.pk/",
   },
   {
     title: "Upptik",
     category: "Student Platform for US Market",
     tools: "UI/UX Testing, Playwright Automation, User Flow QA",
     image: "/images/upptik.svg",
-    link: "#",
+    link: "https://upptik.com/",
   },
 ];
 
