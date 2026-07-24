@@ -128,27 +128,39 @@ const TechStack = () => {
   const [isActive, setIsActive] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
+    const checkActive = () => {
       const scrollY = window.scrollY || document.documentElement.scrollTop;
       const threshold = document
         .getElementById("work")!
         .getBoundingClientRect().top;
       setIsActive(scrollY > threshold);
     };
+    let ticking = false;
+    const handleScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        checkActive();
+        ticking = false;
+      });
+    };
+    const clickHandlers: { el: Element; handler: () => void }[] = [];
     document.querySelectorAll(".header a").forEach((elem) => {
-      const element = elem as HTMLAnchorElement;
-      element.addEventListener("click", () => {
-        const interval = setInterval(() => {
-          handleScroll();
-        }, 10);
+      const handler = () => {
+        const interval = setInterval(checkActive, 10);
         setTimeout(() => {
           clearInterval(interval);
         }, 1000);
-      });
+      };
+      elem.addEventListener("click", handler);
+      clickHandlers.push({ el: elem, handler });
     });
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      clickHandlers.forEach(({ el, handler }) =>
+        el.removeEventListener("click", handler)
+      );
     };
   }, []);
   const materials = useMemo(() => {
@@ -172,6 +184,8 @@ const TechStack = () => {
 
       <Canvas
         shadows
+        dpr={[1, 2]}
+        frameloop={isActive ? "always" : "never"}
         gl={{ alpha: true, stencil: false, depth: false, antialias: false }}
         camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
         onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
@@ -187,7 +201,7 @@ const TechStack = () => {
           shadow-mapSize={[512, 512]}
         />
         <directionalLight position={[0, 5, -4]} intensity={2} />
-        <Physics gravity={[0, 0, 0]}>
+        <Physics gravity={[0, 0, 0]} paused={!isActive}>
           <Pointer isActive={isActive} />
           {spheres.map((props, i) => (
             <SphereGeo
