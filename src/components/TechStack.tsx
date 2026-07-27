@@ -26,10 +26,6 @@ const textures = imageUrls.map((url) => textureLoader.load(url));
 
 const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
 
-const spheres = [...Array(30)].map(() => ({
-  scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
-}));
-
 type SphereProps = {
   vec?: THREE.Vector3;
   scale: number;
@@ -124,8 +120,16 @@ function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
   );
 }
 
-const TechStack = () => {
+const TechStack = ({ isMobile = false }: { isMobile?: boolean }) => {
   const [isActive, setIsActive] = useState(false);
+
+  const spheres = useMemo(
+    () =>
+      [...Array(isMobile ? 12 : 30)].map(() => ({
+        scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
+      })),
+    [isMobile]
+  );
 
   useEffect(() => {
     const checkActive = () => {
@@ -183,8 +187,8 @@ const TechStack = () => {
       <h2> My Techstack</h2>
 
       <Canvas
-        shadows
-        dpr={[1, 2]}
+        shadows={!isMobile}
+        dpr={isMobile ? [1, 1.5] : [1, 2]}
         frameloop={isActive ? "always" : "never"}
         gl={{ alpha: true, stencil: false, depth: false, antialias: false }}
         camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
@@ -217,9 +221,11 @@ const TechStack = () => {
           environmentIntensity={0.5}
           environmentRotation={[0, 4, 2]}
         />
-        <EffectComposer enableNormalPass={false}>
-          <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />
-        </EffectComposer>
+        {!isMobile && (
+          <EffectComposer enableNormalPass={false}>
+            <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />
+          </EffectComposer>
+        )}
       </Canvas>
     </div>
   );
