@@ -33,6 +33,20 @@ const projects = [
     image: "/images/upptik.svg",
     link: "https://upptik.com/",
   },
+  {
+    title: "CiviqLynx",
+    category: "US Government Application",
+    tools: "QA Testing, Compliance Testing, Automation Testing",
+    image: "/images/civiqlynx.png",
+    link: "https://civiqlynx.com/",
+  },
+  {
+    title: "DocBay",
+    category: "AI Clinical Pilot",
+    tools: "QA Testing, Compliance Testing, Automation Testing",
+    image: "/images/docbay.png",
+    link: "https://docbay.com/",
+  },
 ];
 
 const Work = () => {
