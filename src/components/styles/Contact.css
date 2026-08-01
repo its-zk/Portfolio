@@ -40,6 +40,27 @@ a.contact-social {
   border-bottom: 1px solid #ccc;
 }
 
+.contact-cta {
+  align-self: flex-start;
+  margin: 0 0 25px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  color: #0a0e17;
+  background: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 26px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.contact-cta:hover {
+  background: var(--accentColor);
+  transform: translateY(-1px);
+  box-shadow: 0 0 20px rgba(94, 234, 212, 0.35);
+}
+
 .contact-box h2 {
   font-weight: 400;
   font-size: 23px;
