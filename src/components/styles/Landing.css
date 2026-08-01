@@ -25,7 +25,8 @@
   box-shadow: inset -50px 40px 50px rgba(0, 180, 180, 0.6);
   filter: blur(60px);
   border-radius: 50%;
-  animation: loadingCircle 5s linear infinite;
+  /* Static position (was an infinite rotate that re-rendered the blur every frame) */
+  transform: translate(-95%, -75%);
 }
 
 .nav-fade {
@@ -65,7 +66,6 @@
   box-shadow: inset -50px 40px 50px rgba(0, 180, 180, 0.6);
   filter: blur(50px);
   border-radius: 50%;
-  animation: loadingCircle2 5s linear infinite;
 }
 
 @keyframes loadingCircle2 {
