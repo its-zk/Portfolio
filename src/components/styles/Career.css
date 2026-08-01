@@ -105,29 +105,23 @@
   width: 10px;
   height: 10px;
   border-radius: 50px;
-  box-shadow: 0px 0px 5px 2px #67e8f9, 0px 0px 15px 8px #5eead4,
-    0px 0px 110px 20px #a5f3fc;
-  animation: timeline 0.8s linear infinite forwards;
+  /* Static glow: painted once, so it never repaints while scrolling */
+  box-shadow: 0px 0px 5px 2px #67e8f9, 0px 0px 15px 5px #5eead4,
+    0px 0px 60px 14px #a5f3fc;
+  /* Pulse via opacity only (GPU-composited) instead of animating box-shadow */
+  animation: timeline 1.6s ease-in-out infinite;
+  will-change: opacity;
 }
 
 @keyframes timeline {
 
-  10%,
-  20%,
-  50%,
-  70%,
-  90% {
-    box-shadow: 0px 0px 5px 2px #67e8f9;
+  0%,
+  100% {
+    opacity: 1;
   }
 
-  10%,
-  30%,
-  0%,
-  100%,
-  64%,
-  80% {
-    box-shadow: 0px 0px 5px 2px #67e8f9, 0px 0px 15px 5px #5eead4,
-      0px 0px 110px 20px #a5f3fc;
+  50% {
+    opacity: 0.5;
   }
 }
 

@@ -112,8 +112,26 @@ const Scene = () => {
         landingDiv.addEventListener("touchstart", onTouchStart);
         landingDiv.addEventListener("touchend", onTouchEnd);
       }
+      // Only run the (expensive) WebGL render loop while the character is on
+      // screen. Once it scrolls out of view (career/work/contact sections),
+      // rendering pauses so it stops competing with scroll. rootMargin keeps
+      // it rendering a bit beyond the viewport so it's never frozen while
+      // partially visible.
+      let isCharacterVisible = true;
+      const visibilityObserver = new IntersectionObserver(
+        (entries) => {
+          isCharacterVisible = entries[0].isIntersecting;
+        },
+        { root: null, rootMargin: "200px 0px", threshold: 0 }
+      );
+      visibilityObserver.observe(canvasDiv.current);
+
       const animate = () => {
         requestAnimationFrame(animate);
+        // Keep the clock advancing every frame so delta stays small even while
+        // paused, avoiding an animation jump when the character reappears.
+        const delta = clock.getDelta();
+        if (!isCharacterVisible) return;
         if (headBone) {
           handleHeadRotation(
             headBone,
@@ -125,7 +143,6 @@ const Scene = () => {
           );
           light.setPointLight(screenLight);
         }
-        const delta = clock.getDelta();
         if (mixer) {
           mixer.update(delta);
         }
