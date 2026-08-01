@@ -142,16 +142,17 @@
   font-size: 16px;
   font-weight: 500;
   color: #0a0e17;
-  background: var(--accentColor);
+  background: #ffffff;
   border: none;
   border-radius: 8px;
   padding: 13px 20px;
   cursor: pointer;
-  transition: opacity 0.2s ease, transform 0.1s ease;
+  transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
 }
 
 .cm-submit:hover {
-  opacity: 0.9;
+  background: var(--accentColor);
+  box-shadow: 0 0 20px rgba(94, 234, 212, 0.35);
 }
 
 .cm-submit:active {

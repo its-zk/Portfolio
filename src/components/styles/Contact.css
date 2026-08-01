@@ -47,15 +47,16 @@ a.contact-social {
   font-size: 16px;
   font-weight: 500;
   color: #0a0e17;
-  background: var(--accentColor);
+  background: #ffffff;
   border: none;
   border-radius: 8px;
   padding: 12px 26px;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .contact-cta:hover {
+  background: var(--accentColor);
   transform: translateY(-1px);
   box-shadow: 0 0 20px rgba(94, 234, 212, 0.35);
 }
