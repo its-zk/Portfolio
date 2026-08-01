@@ -1,7 +1,11 @@
+import { useState } from "react";
 import { MdArrowOutward, MdCopyright } from "react-icons/md";
+import ContactModal from "./ContactModal";
 import "./styles/Contact.css";
 
 const Contact = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   return (
     <div className="contact-section section-container" id="contact">
       <div className="contact-container">
@@ -19,6 +23,13 @@ const Contact = () => {
                 Email — its.zk2001@gmail.com
               </a>
             </p>
+            <button
+              className="contact-cta"
+              onClick={() => setIsModalOpen(true)}
+              data-cursor="disable"
+            >
+              Get in Touch
+            </button>
             <h4>Education</h4>
             <p>
               B.S. in Software Engineering, Institute of Management Sciences — 2019–2023
@@ -65,6 +76,11 @@ const Contact = () => {
           </div>
         </div>
       </div>
+
+      <ContactModal
+        open={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      />
     </div>
   );
 };
